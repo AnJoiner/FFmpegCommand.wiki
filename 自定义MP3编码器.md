@@ -1,6 +1,6 @@
 ## Android NDK
 
-但是有个问题，毕竟AAC音频不是主流的音频文件呀，我们最常见的是MP3的嘛，可不可以将PCM编码成MP3呢？        
+我们最常见的是MP3的嘛，可不可以将PCM编码成MP3呢？        
 当然是可以的，但是Android SDK没有直接提供这样的API，只能使用Android NDK，通过交叉编译其他C或C++库来进行实现。
 
 Android NDK 是由Google提供一个工具集，可让您使用 C 和 C++ 等语言实现应用。
