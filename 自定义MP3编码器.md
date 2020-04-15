@@ -15,11 +15,11 @@ Android NDK 一般有两个用途，一个是进一步提升设备性能，以�
 
 可以进入Tools > SDK Manager > SDK Tools 选择  NDK (Side by side) 和 CMake 应用安装
 
-![](http://readdown.com/img/media/ndk-down)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-down)
 
 在应用以上选项之后，我们可以看到SDK的目录中多了一个`ndk-bundle`的文件夹，大致目录结构如下
 
-![](http://readdown.com/img/media/ndk-bundle)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-bundle)
 
 * ndk-build：该Shell脚本是Android NDK构建系统的起始点，一般在项目中仅仅执行这一个命令就可以编译出对应的动态链接库了，后面的编译mp3lame 就会使用到。
 
@@ -53,7 +53,7 @@ Android NDK 一般有两个用途，一个是进一步提升设备性能，以�
 * 在向导的 Customize C++ Support 部分中，您可以使用 C++ Standard 字段来自定义项目。使用下拉列表选择您想要使用哪种 C++ 标准化。选择 Toolchain Default 可使用默认的 CMake 设置。
 * 点击 Finish，同步完成之后会出现如下图所示的目录结构，即表示原生项目创建完成
 
-![](http://readdown.com/img/media/native-project)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/native-project)
 
 ## 编译Lame
 
@@ -72,11 +72,11 @@ LAME是一个开源的MP3音频压缩库，当前是公认有损质量MP3中压�
 
 下载[Lame-3.100](https://sourceforge.net/projects/lame/files/lame/3.100/)并解压大概得到如下目录
 
-![](http://readdown.com/img/media/mp3-lame)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/mp3-lame)
 
 然后将里面的`libmp3lame`文件夹拷贝到我们上面创建的支持c/c++项目，删除其中的i386和vector文件夹，以及其他非.c 和 .h 后缀的文件
 
-![](http://readdown.com/img/media/mp3-lame-copy)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/mp3-lame-copy)
 
 需要将以下文件进行修改，否则会报错      
 * 将util.h中570行 
@@ -323,11 +323,11 @@ ndk-build编译Lame，其实就是生成一个.so后缀的动态文件库供大�
 
 * 首先在任何目录下创建`jni`文件夹
 
-![](http://readdown.com/img/media/ndk-jni)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-jni)
 
 * 将上面Android项目中cpp目录下修改好的libmp3lame、mp3-encoder.cpp和mp3-encoder.h拷贝至`jni`下
 
-![](http://readdown.com/img/media/ndk-jni-copy)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-jni-copy)
 
 * 创建`Android.mk`文件
 
@@ -389,7 +389,7 @@ APP_STL := c++_static
 
 最终效果如下：
 
-![](http://readdown.com/img/media/ndk-jni-result)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-jni-result)
 
 最后在当前目录下以command命令运行`ndk-build`
 
@@ -399,16 +399,16 @@ APP_STL := c++_static
 
 如果不出意外，就可以在`jni`同级目录`libs`下面看到各个平台的so文件
 
-![](http://readdown.com/img/media/ndk-jni-libs)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-jni-libs)
 
 将so文件拷贝至我们普通Android项目jniLibs下面，然后在自己的包下（我这里是`com.coder.media`），新建如上`Mp3Encoder`的文件，最后在需要使用编码MP3的位置使用`Mp3Encoder`中的三个方法就可以了。
 
 
-![](http://readdown.com/img/media/import-libmp3lame)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/import-libmp3lame)
 
 但是需要注意的是需要在app下的build.gradle配置与jniLibs下对应的APP_ABI
 
 
-![](http://readdown.com/img/media/ndk-app-abi)
+![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ndk-app-abi)
 
 [【完整代码-ndk-build】](https://github.com/AnJoiner/MediaSeries/tree/master/Media01)
