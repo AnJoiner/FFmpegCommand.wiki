@@ -1,1 +1,1 @@
-![](https://github.com/AnJoiner/FFmpegCommand/blob/master/images/ffmpeg-command.png)
+![](../images/ffmpeg-command.png)
